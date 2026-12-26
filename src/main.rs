@@ -25,7 +25,11 @@ impl From<EcArg> for ErrorCorrection {
 }
 
 #[derive(Parser, Debug)]
-#[command(name = "cli-qr-generator", version, about = "Encode text or URLs into terminal or SVG QR codes")]
+#[command(
+    name = "cli-qr-generator",
+    version,
+    about = "Encode text or URLs into terminal or SVG QR codes"
+)]
 struct Cli {
     /// Payload text or URL to encode
     data: String,
@@ -59,7 +63,12 @@ fn main() -> ExitCode {
             eprintln!("cli-qr-generator: {}: {err}", path.display());
             return ExitCode::FAILURE;
         }
-        println!("Wrote QR SVG ({}x{} modules) to {}", qr.width(), qr.width(), path.display());
+        println!(
+            "Wrote QR SVG ({}x{} modules) to {}",
+            qr.width(),
+            qr.width(),
+            path.display()
+        );
     } else {
         print!("{}", render_terminal(&qr));
     }

@@ -45,7 +45,11 @@ pub fn render_terminal(code: &QrCode) -> String {
     while y < total {
         for x in 0..total {
             let top = is_dark(x, y);
-            let bottom = if y + 1 < total { is_dark(x, y + 1) } else { false };
+            let bottom = if y + 1 < total {
+                is_dark(x, y + 1)
+            } else {
+                false
+            };
             let ch = match (top, bottom) {
                 (true, true) => '█',
                 (true, false) => '▀',

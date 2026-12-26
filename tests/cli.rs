@@ -14,7 +14,13 @@ fn prints_terminal_qr_and_writes_svg_file() {
     let svg_file = NamedTempFile::new().unwrap();
     Command::cargo_bin("cli-qr-generator")
         .unwrap()
-        .args(["https://github.com/jmjlabs", "-e", "h", "--svg", svg_file.path().to_str().unwrap()])
+        .args([
+            "https://github.com/jmjlabs",
+            "-e",
+            "h",
+            "--svg",
+            svg_file.path().to_str().unwrap(),
+        ])
         .assert()
         .success();
 
