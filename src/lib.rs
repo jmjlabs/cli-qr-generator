@@ -75,7 +75,9 @@ pub fn render_svg(code: &QrCode, module_px: usize) -> String {
     svg.push_str(&format!(
         r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {dim} {dim}" width="{dim}" height="{dim}" shape-rendering="crispEdges">"#
     ));
-    svg.push_str(&format!(r#"<rect width="{dim}" height="{dim}" fill="#ffffff"/>"#));
+    svg.push_str(&format!(
+        r##"<rect width="{dim}" height="{dim}" fill="#ffffff"/>"##
+    ));
 
     for y in 0..width {
         for x in 0..width {
@@ -83,7 +85,7 @@ pub fn render_svg(code: &QrCode, module_px: usize) -> String {
                 let rx = (x + quiet) * px;
                 let ry = (y + quiet) * px;
                 svg.push_str(&format!(
-                    r#"<rect x="{rx}" y="{ry}" width="{px}" height="{px}" fill="#000000"/>"#
+                    r##"<rect x="{rx}" y="{ry}" width="{px}" height="{px}" fill="#000000"/>"##
                 ));
             }
         }
