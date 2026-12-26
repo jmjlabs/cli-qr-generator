@@ -32,13 +32,13 @@ pub fn generate_qr(data: &str, ec_level: &str) -> String {
     let code = match encode_qr(data, ec) {
         Ok(c) => c,
         Err(e) => {
-            return format!("{\"ok\":false,\"error\":\"{}\"}", escape_json(&e));
+            return format!("{{\"ok\":false,\"error\":\"{}\"}}", escape_json(&e));
         }
     };
     let terminal = render_terminal(&code);
     let svg = render_svg(&code, 6);
     format!(
-        "{\"ok\":true,\"modules\":{},\"terminal\":\"{}\",\"svg\":\"{}\"}",
+        "{{\"ok\":true,\"modules\":{},\"terminal\":\"{}\",\"svg\":\"{}\"}}",
         code.width(),
         escape_json(&terminal),
         escape_json(&svg)
