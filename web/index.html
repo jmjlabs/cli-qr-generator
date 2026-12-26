@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cli-qr-generator — Terminal & SVG QR Code Encoder | @jmjlabs</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <div class="eyebrow">@jmjlabs // CLI Utilities (Rust + WebAssembly)</div>
+      <h1>cli-qr-generator</h1>
+      <p class="subtitle">Generates ISO/IEC 18004 QR codes with selectable error correction (L/M/Q/H), rendering both compact Unicode half-block terminal art and crisp vector SVG.</p>
+    </div>
+    <div id="wasmStatus" class="runtime-badge">Booting Rust WASM Runtime...</div>
+  </header>
+
+  <main class="grid-layout">
+    <section class="panel">
+      <div class="panel-title"><span>Payload &amp; Error Correction</span><span>qrcode crate</span></div>
+      <div class="field-group">
+        <label for="dataInput">Text / URL Payload</label>
+        <textarea id="dataInput" spellcheck="false">https://jinto-josan.github.io</textarea>
+      </div>
+      <div class="field-group">
+        <label for="ecSel">Error Correction Level</label>
+        <select id="ecSel">
+          <option value="L">L — Low (~7%)</option>
+          <option value="M" selected>M — Medium (~15%)</option>
+          <option value="Q">Q — Quartile (~25%)</option>
+          <option value="H">H — High (~30%)</option>
+        </select>
+      </div>
+      <button id="runBtn" type="button" class="btn-primary">Generate QR Code</button>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title"><span>SVG &amp; Terminal Preview</span><span id="sizeBadge">0×0</span></div>
+      <div id="svgPreview" class="qr-preview">Waiting for Rust WASM runtime...</div>
+      <div id="terminalOut" class="terminal-box" style="margin-top:0.9rem;font-size:0.55rem;line-height:1;">Waiting...</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Jinto Josan — Independent Solution Architect &amp; Systems Engineer</span>
+    <span><a href="https://github.com/jmjlabs/cli-qr-generator">github.com/jmjlabs/cli-qr-generator</a> &middot; <a href="https://jinto-josan.github.io">jinto-josan.github.io</a></span>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

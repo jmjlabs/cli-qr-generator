@@ -1,5 +1,8 @@
 use qrcode::{Color, EcLevel, QrCode};
 
+#[cfg(feature = "wasm")]
+pub mod wasm;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ErrorCorrection {
     Low,
